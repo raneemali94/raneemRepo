@@ -1,5 +1,18 @@
 // HTML templates for every design. Tokens follow the ig-brand-identity skill.
 import { visual, deco } from './visuals.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Optional per-day photo (day.photo.file, relative to repo root), embedded as a data URI.
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+function photoSrc(day) {
+  if (!day.photo?.file) return null;
+  const f = path.join(ROOT, day.photo.file);
+  if (!fs.existsSync(f)) return null;
+  const ext = path.extname(f).slice(1).toLowerCase().replace('jpg', 'jpeg');
+  return `data:image/${ext};base64,${fs.readFileSync(f).toString('base64')}`;
+}
 // Palette taken from the profile photo: cream backdrop, wine scarf, gold ring.
 export const T = {
   cream: '#F8F3EC', sand: '#EFE5D7', ink: '#2B1D22', wine: '#8A1E38', wineDeep: '#5E1427', gold: '#C9A66B', muted: '#8E8287',
@@ -79,6 +92,7 @@ export function igCover(day, total, handles) {
 export function igSlide(day, s, i, total, handles) {
   return page({ w: 1080, h: 1350, theme: themeFor(day.pillar), handles, body: `${deco(THEMES[themeFor(day.pillar)])}
 <div class="top" style="position:relative"><span class="pill">${esc(day.ig.cover.label)}</span><span class="count">${String(i).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span></div>
+${photoSrc(day) ? `<img src="${photoSrc(day)}" style="position:absolute;top:250px;left:96px;width:200px;height:200px;border-radius:50%;object-fit:cover;border:6px solid ${THEMES[themeFor(day.pillar)].accent}">` : ''}
 <div style="position:absolute;top:300px;left:96px;right:96px">
   <div class="accent" style="font-size:120px;font-weight:700;line-height:1;direction:ltr;text-align:right">${String(i - 1).padStart(2, '0')}</div>
   <div style="font-size:64px;font-weight:700;line-height:1.35;margin:48px 0 36px">${br(s.t)}</div>
@@ -90,7 +104,8 @@ ${steps(day, i - 1, total - 2)}` });
 export function igCta(day, total, handles) {
   return page({ w: 1080, h: 1350, theme: themeFor(day.pillar), handles, body: `${deco(THEMES[themeFor(day.pillar)])}
 <div class="top" style="position:relative"><span class="pill">${esc(day.ig.cover.label)}</span><span class="count">${String(total).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span></div>
-<div style="position:absolute;top:0;bottom:0;left:96px;right:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+${photoSrc(day) ? `<img src="${photoSrc(day)}" style="position:absolute;top:200px;left:96px;right:96px;width:888px;height:420px;border-radius:36px;object-fit:cover">` : ''}
+<div style="position:absolute;top:${photoSrc(day) ? 560 : 0}px;bottom:0;left:96px;right:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
   <svg viewBox="0 0 24 24" width="96" height="96" fill="none" style="stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
   <div style="font-size:66px;font-weight:700;line-height:1.4;margin-top:48px">${br(day.ig.cta)}</div>
   <div class="muted" style="font-size:32px;margin-top:32px">احفظ · شارك · علّق</div>

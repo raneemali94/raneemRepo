@@ -40,3 +40,8 @@ Write each new post id to `state/scheduled.json.done[day][channel]` and the late
 
 ## 5. Report
 One or two short Arabic lines: what was written (topics) and what was scheduled (day → platform → date). If nothing was free and nothing written, say nothing.
+
+## Photos (optional, CC0 only)
+- Never use random web/Google images. Search Openverse with `license=cc0,pdm` (e.g. `https://api.openverse.org/v1/images/?q=<topic>&license=cc0,pdm&source=rawpixel`).
+- Wikimedia blocks this server (robot policy 429); download from `images.rawpixel.com` (allowed in the environment). Openverse throttles anonymous use — if throttled, render without a photo.
+- Save to `designs/photos/day-XX.<ext>`, add `"photo": {"file","source","title"}` to the day in `content/plan.json`, add a row to `designs/photos/CREDITS.md`, then render. `scripts/templates.mjs` puts it in a circle on inner IG slides and as a card on the CTA slide.
