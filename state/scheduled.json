@@ -177,7 +177,8 @@
     },
     "36": {
       "instagram": "6b1c72992db604a508a564c4",
-      "linkedin": "6b1c72a6a005c256b616165b"
+      "linkedin": "6b1c72a6a005c256b616165b",
+      "twitter": "6b1c72b0a005c256b6161fdd"
     }
   },
   "buffer_ideas": "All 60 posts (20 days x IG/LI/X) were created as Buffer Ideas on 2026-10-11 in org My organization; titles start with 'اليوم N · <platform>'.",
@@ -190,7 +191,7 @@
   "limit_note": "Buffer free plan = 10 scheduled posts PER CHANNEL (confirmed 2026-10-11).",
   "lastDue": {
     "linkedin": "2026-12-19T09:15:00+03:00",
-    "twitter": "2026-12-18T13:30:00+03:00",
+    "twitter": "2026-12-19T13:30:00+03:00",
     "instagram": "2026-12-18T20:45:00+03:00"
   }
 }
