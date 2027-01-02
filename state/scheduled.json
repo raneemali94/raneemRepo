@@ -271,7 +271,9 @@
       "twitter": "6b38e8ec4ded4d9c918027f4"
     },
     "55": {
-      "instagram": "6b38e8ab85d68a419cc39dd2"
+      "instagram": "6b38e8ab85d68a419cc39dd2",
+      "linkedin": "6b38ea416f411e80c709dbf4",
+      "twitter": "6b38ea5d4ded4d9c9180f2ec"
     },
     "56": {
       "instagram": "6b38e9185491fab350b3120c"
@@ -286,8 +288,8 @@
   "image_ref": "1dd5db8d2e99bcb64422fe936d71646d218558ed",
   "limit_note": "Buffer free plan = 10 scheduled posts PER CHANNEL (confirmed 2026-10-11).",
   "lastDue": {
-    "linkedin": "2027-01-08T09:15:00+03:00",
-    "twitter": "2027-01-08T13:30:00+03:00",
+    "linkedin": "2027-01-09T09:15:00+03:00",
+    "twitter": "2027-01-09T13:30:00+03:00",
     "instagram": "2027-01-08T20:45:00+03:00"
   },
   "photo_edits": {
